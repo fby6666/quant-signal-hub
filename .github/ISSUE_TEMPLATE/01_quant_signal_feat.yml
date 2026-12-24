@@ -1,0 +1,44 @@
+name: "📊 A族 · 量价与宏观信号 Feat (Quant/Macro Signal)"
+description: "提议新增一个纯确定性时间序列信号胶囊（1 Issue = 1 PR = 1 Feat）"
+title: "[Feat-A] "
+labels: ["signal-quant", "feat"]
+body:
+  - type: input
+    id: feat_id
+    attributes:
+      label: "信号唯一标识 (feat_id)"
+      placeholder: "例如：macro_vix_term_structure 或 alpha_down_resilience"
+    validations:
+      required: true
+  - type: textarea
+    id: intuition
+    attributes:
+      label: "1. 交易直觉与第一性原理 (Why it works)"
+      description: "大白话解释这个信号捕捉的是什么市场微观结构、流动性或行为偏差？"
+    validations:
+      required: true
+  - type: textarea
+    id: math_spec
+    attributes:
+      label: "2. 精确因果数学公式与亮灯阈值 (Zero-Lookahead Spec)"
+      description: "输入字段、时间窗口、公式定义，以及 BULL / NEUTRAL / WARN / DANGER 状态灯判定阈值。"
+    validations:
+      required: true
+  - type: textarea
+    id: failure_modes
+    attributes:
+      label: "3. 失效边界与反面陷阱 (Failure Modes)"
+      description: "什么行情下该信号会给出假信号？（将同步写入防遗忘知识卡）"
+    validations:
+      required: true
+  - type: checkboxes
+    id: gates
+    attributes:
+      label: "4. 立仓门禁承诺 (Acceptance Gates)"
+      options:
+        - label: "核心业务代码净增 <= 250 行，绝不夹带其他信号"
+          required: true
+        - label: "包含 Prefix-Invariance（前缀截断零未来函数）与未收盘 K 线隔离单元测试"
+          required: true
+        - label: "同步提交 docs/signals/<feat_id>.md 防遗忘知识卡"
+          required: true

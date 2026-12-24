@@ -1,0 +1,44 @@
+name: "📑 B族 · 财报解读与指标提取 Feat (Earnings/Fundamental Signal)"
+description: "提议新增一个结构化财报硬指标或定性指引提取信号胶囊"
+title: "[Feat-B] "
+labels: ["signal-earnings", "feat"]
+body:
+  - type: input
+    id: feat_id
+    attributes:
+      label: "财报信号唯一标识 (feat_id)"
+      placeholder: "例如：fin_fcf_dilution_guard 或 earnings_guidance_delta"
+    validations:
+      required: true
+  - type: textarea
+    id: hard_metrics
+    attributes:
+      label: "1. Python 确定性硬财务指标 (Software Computes)"
+      description: "哪些指标必须从财务三表结构化数据由 Python 直接计算？（如 FCF/CapEx、净负债、毛利率环比、总股本稀释率；严禁 LLM 心算）"
+    validations:
+      required: true
+  - type: textarea
+    id: llm_schema
+    attributes:
+      label: "2. LLM 定性提取 Schema 与原文锚点要求 (Optional)"
+      description: "若涉及电话会/财报文本提取，定义严格的 Typed Schema 字段及 mandatory evidence_quote（原文引用校验）规则。"
+    validations:
+      required: false
+  - type: textarea
+    id: signal_rules
+    attributes:
+      label: "3. 信号灯判定规则与实战排雷意义"
+      description: "满足什么条件亮绿灯（优质/错杀）或红灯（高危融资稀释/利好出尽）？严格按实际财报披露时间 published_at 对齐。"
+    validations:
+      required: true
+  - type: checkboxes
+    id: gates
+    attributes:
+      label: "4. 立仓门禁承诺 (Acceptance Gates)"
+      options:
+        - label: "硬财务比率 100% 由 Python 计算并附带单元测试，零 LLM 算术幻觉"
+          required: true
+        - label: "严格使用财报披露时间戳 published_at 对齐，禁止按会计期末提前偷看"
+          required: true
+        - label: "同步提交 docs/signals/<feat_id>.md 防遗忘财报知识卡"
+          required: true

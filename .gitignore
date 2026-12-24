@@ -1,0 +1,40 @@
+# macOS / OS
+.DS_Store
+Thumbs.db
+
+# Secrets & Environment (NEVER commit keys)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python virtual environments & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Market data caches & local databases (reproducible via Data Hub)
+data_cache/
+*.sqlite
+*.sqlite3
+*.db
+*.parquet
+*.pkl
+
+# Private / third-party local knowledge packs (copyrighted verbatim KOL corpora, personal diary)
+local_knowledge/
+
+# Local AI agent orchestration & cross-harness handoff state (kept local only)
+agent-hub/
+.agents/
+.claude/
+AGENTS.md
+CLAUDE.md
+*.log
